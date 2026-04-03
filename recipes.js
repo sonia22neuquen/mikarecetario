@@ -1,0 +1,358 @@
+window.recipesData = [
+  // Desayunos
+  {
+    id: 2,
+    title: "Huevos revueltos de campo con espinaca y lluvia de queso magro",
+    category: "Desayuno",
+    ingredients: ["Huevos", "Espinaca fresca", "Queso magro bajo en grasa", "Aceite de oliva"],
+    protein: "Huevos y Queso Magro",
+    fiber: "Espinaca",
+    resistantStarch: false,
+    chefTip: "Retira los huevos del fuego antes de que se vean completamente secos; se terminarán de cocinar con el calor residual quedando muy cremosos.",
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Saltear la espinaca picada en una sartén con aceite de oliva. 2. Batir ligeramente los huevos y verter sobre la espinaca. 3. Remover a fuego lento. 4. Añadir el queso magro al final."
+  },
+  {
+    id: 3,
+    title: "Omelette francés de claras con champiñones y tomate asado",
+    category: "Desayuno",
+    ingredients: ["Claras de huevo", "Champiñones", "Tomate", "Hierbas provenzales"],
+    protein: "Claras de huevo",
+    fiber: "Champiñones y Tomate",
+    resistantStarch: false,
+    chefTip: "Saltea los champiñones a fuego alto primero para que caramelicen sin hervirse en su propia agua.",
+    image: "https://images.unsplash.com/photo-1510693060599-28c303ea57fe?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Saltear los champiñones fileteados. 2. Batir las claras con las hierbas. 3. Cocinar la omelette y rellenar con los champiñones y trozos de tomate asado."
+  },
+  {
+    id: 4,
+    title: "Budín mágico de chía con leche de coco y frutillas",
+    category: "Desayuno",
+    ingredients: ["Semillas de chía", "Leche de coco (sin azúcar)", "Frutillas frescas"],
+    protein: "Semillas de chía (vegetal)",
+    fiber: "Semillas de chía y Frutillas",
+    resistantStarch: false,
+    chefTip: "Agrégale una cucharadita de extracto de vainilla real y prepáralo la noche anterior para lograr una textura de postre.",
+    image: "https://images.unsplash.com/photo-1598514981880-9907be1188dc?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Mezclar las semillas de chía con la leche de coco en un frasco. 2. Reposar al menos 4 horas (ideal toda la noche). 3. Decorar con frutillas frescas antes de consumir."
+  },
+  {
+    id: 5,
+    title: "Tostadas de semillas con palta y huevo poché",
+    category: "Desayuno",
+    ingredients: ["Galletas de semillas (lino, sésamo)", "Palta", "Huevo", "Limón"],
+    protein: "Huevo",
+    fiber: "Semillas y Palta",
+    resistantStarch: false,
+    chefTip: "Para el huevo poché perfecto, haz un remolino suave en el agua con vinagre antes de dejar caer el huevo.",
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Preparar el huevo poché en agua hirviendo con un chorrito de vinagre. 2. Pisar la palta con limón. 3. Colocar sobre las galletas y coronar con el huevo."
+  },
+  {
+    id: 6,
+    title: "Rollitos de fiambre de pavo rellenos de hojas verdes y nueces mariposa",
+    category: "Desayuno",
+    ingredients: ["Pechuga de pavo (fiambre magro)", "Rúcula", "Nueces mariposa picadas", "Queso crema descremado"],
+    protein: "Pechuga de pavo",
+    fiber: "Rúcula y Nueces",
+    resistantStarch: false,
+    chefTip: "Tuesta las nueces ligeramente en una sartén seca durante 2 minutos; despertará todos sus aceites esenciales.",
+    image: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Extender las fetas de pavo. 2. Untar con una capa fina de queso crema. 3. Poner hojas de rúcula y nueces picadas. 4. Enrollar y servir."
+  },
+
+  // Almuerzos
+  {
+    id: 7,
+    title: "Lomito de cerdo al romero con colchón de rúcula, nueces y vinagreta de manzana",
+    category: "Almuerzo",
+    ingredients: ["Lomito de cerdo", "Romero fresco", "Rúcula", "Nueces", "Vinagre de manzana", "Aceite de oliva"],
+    protein: "Lomito de cerdo",
+    fiber: "Rúcula y Nueces",
+    resistantStarch: false,
+    chefTip: "Macera el cerdo 30 minutos con romero, aceite y ajo aplastado antes de sellarlo para impregnar el sabor.",
+    image: "https://images.unsplash.com/photo-1544025162-831e5f03a67d?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Cocinar el lomito de cerdo a la plancha con romero hasta que esté bien dorado. 2. Preparar el colchón de rúcula y nueces. 3. Mezclar vinagre de manzana y aceite para la vinagreta. 4. Cortar el cerdo en rodajas y servir."
+  },
+  {
+    id: 8,
+    title: "Wok oriental de pollo con brócoli y fideos integrales (Almidón Resistente)",
+    category: "Almuerzo",
+    ingredients: ["Pechuga de pollo", "Brócoli", "Fideos integrales", "Salsa de soja (baja en sodio)", "Semillas de sésamo"],
+    protein: "Pollo",
+    fiber: "Brócoli y Fideos integrales",
+    resistantStarch: true,
+    chefTip: "Recuerda hervir los fideos, escurrirlos y refrigerarlos al menos 8 horas. Luego puedes saltearlos rápidamente en el wok.",
+    image: "https://images.unsplash.com/photo-1615486171448-4fdcb458d9e2?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Usar fideos integrales cocidos y enfriados 8 horas en la heladera. 2. Saltear el pollo en cubos. 3. Añadir el brócoli hasta que esté al dente. 4. Incorporar los fideos fríos y la salsa de soja al final."
+  },
+  {
+    id: 9,
+    title: "Ensalada tipo Nicoise con garbanzos fríos y atún",
+    category: "Almuerzo",
+    ingredients: ["Atún al natural", "Garbanzos", "Hojas verdes mix", "Tomate cherry", "Huevo duro"],
+    protein: "Atún y Huevo",
+    fiber: "Hojas verdes, Tomates y Garbanzos",
+    resistantStarch: true,
+    chefTip: "Usa garbanzos que hayan sido cocidos y enfriados por 8hs (o de lata lavados). El limón realza el sabor del atún increíblemente.",
+    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Usar garbanzos enfriados 8 horas. 2. Mezclar el atún con el mix de hojas verdes y tomates cherry. 3. Añadir el huevo duro troceado. 4. Aliñar con limón y poco aceite."
+  },
+  {
+    id: 10,
+    title: "Pechuga grillada al limón con rústico de coliflor y ensalada mixta",
+    category: "Almuerzo",
+    ingredients: ["Pechuga de pollo", "Coliflor", "Lechuga", "Zanahoria rallada", "Limón"],
+    protein: "Pollo",
+    fiber: "Coliflor, Lechuga y Zanahoria",
+    resistantStarch: false,
+    chefTip: "Procesa la coliflor hervida sin nada de agua y agrégale una cucharada de aceite de oliva y pimienta negra para un falso puré delicioso.",
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Cocinar la pechuga a la plancha con bastante limón. 2. Hervir la coliflor, escurrir bien y procesar. 3. Servir con la ensalada de lechuga y zanahoria rallada."
+  },
+  {
+    id: 11,
+    title: "Hamburguesa casera al plato con ensalada 'Coleslaw' saludable",
+    category: "Almuerzo",
+    ingredients: ["Carne vacuna magra picada", "Repollo blanco", "Repollo morado", "Zanahoria", "Yogur natural", "Mostaza"],
+    protein: "Carne magra",
+    fiber: "Repollo y Zanahoria",
+    resistantStarch: false,
+    chefTip: "Aliña el coleslaw con yogur natural, mostaza, sal y un chorrito de vinagre en lugar de mayonesa. Queda espectacular.",
+    image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Armar la hamburguesa solo con carne y condimentos, cocinar. 2. Picar finamente los repollos y rallar la zanahoria. 3. Mezclar el yogur y la mostaza para el aliño. 4. Mezclar el coleslaw y servir."
+  },
+  {
+    id: 12,
+    title: "Carne a la plancha con ensalada verde y semillas tostadas",
+    category: "Almuerzo",
+    ingredients: ["Bife de carne magra", "Mix de hojas verdes", "Semillas de girasol", "Aceite de oliva"],
+    protein: "Carne magra",
+    fiber: "Hojas verdes y Semillas",
+    resistantStarch: false,
+    chefTip: "Tuesta las semillas de girasol un minuto en la sartén para resaltar su sabor y textura.",
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Cocinar el bife a la plancha. 2. Preparar el mix de hojas verdes. 3. Tostar las semillas. 4. Condimentar con oliva y servir."
+  },
+
+  // Meriendas
+  {
+    id: 13,
+    title: "Smoothie power de proteína vegetal y lino",
+    category: "Merienda",
+    ingredients: ["Yogur de coco", "Espinaca", "Pepino", "Semillas de lino"],
+    protein: "Yogur de coco / Semillas",
+    fiber: "Espinaca, Pepino y Lino",
+    resistantStarch: false,
+    chefTip: "Usa pepino congelado en lugar de hielo; le da una frescura y textura de frappé espectacular sin aguar el batido.",
+    image: "https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Lavar bien la espinaca y el pepino. 2. Poner todos los ingredientes en la licuadora con un poco de agua o hielo. 3. Licuar hasta que sea homogéneo."
+  },
+  {
+    id: 14,
+    title: "Muffins salados de zucchini y queso magro",
+    category: "Merienda",
+    ingredients: ["Huevos", "Zucchini (calabacín rallado)", "Queso magro", "Polvo de hornear"],
+    protein: "Huevos y Queso",
+    fiber: "Zucchini",
+    resistantStarch: false,
+    chefTip: "Exprime bien el zucchini rallado con un repasador antes de mezclarlo con el huevo. Así los muffins no quedarán aguados.",
+    image: "https://images.unsplash.com/photo-1628198759353-8472f883b27b?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Rallar el zucchini y quitarle el exceso de agua. 2. Batir los huevos y mezclar con el zucchini, queso y polvo de hornear. 3. Poner en moldes y hornear 20 min."
+  },
+  {
+    id: 15,
+    title: "Bastones crocantes con Hummus sedoso",
+    category: "Merienda",
+    ingredients: ["Zanahoria", "Apio", "Garbanzos", "Pasta de sésamo (Tahini)", "Limón"],
+    protein: "Garbanzos y Tahini",
+    fiber: "Zanahoria, Apio y Garbanzos",
+    resistantStarch: true,
+    chefTip: "Para que el hummus quede ultra sedoso, asegúrate de que los garbanzos hayan cumplido sus 8hs de frío y procesa primero el tahini con jugo de limón antes de agregarlos.",
+    image: "https://images.unsplash.com/photo-1574533031023-eb194ddb6da6?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Usar garbanzos enfriados 8 horas. 2. Procesar con tahini, limón y sal hasta crear una pasta. 3. Cortar zanahoria y apio en bastones."
+  },
+  {
+    id: 16,
+    title: "Bowl 'Crunchy' de Yogur de coco y nueces",
+    category: "Merienda",
+    ingredients: ["Yogur de coco sin azúcar", "Nueces mariposa", "Castañas", "Semillas de girasol"],
+    protein: "Yogur y Frutos secos",
+    fiber: "Frutos secos y Semillas",
+    resistantStarch: false,
+    chefTip: "Sirve el yogur bien frío y tuesta ligeramente las semillas de girasol solas en la sartén para amplificar su sabor.",
+    image: "https://images.unsplash.com/photo-1563805042-7684c8a9e9cb?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Colocar el yogur en un bol. 2. Picar groseramente las nueces y castañas. 3. Añadir las semillas y disfrutar."
+  },
+  {
+    id: 17,
+    title: "Tostadas de arroz con pasta de maní casera",
+    category: "Merienda",
+    ingredients: ["Galletas de arroz integral", "Pasta de maní (100% maní)", "Semillas de chía"],
+    protein: "Pasta de maní",
+    fiber: "Arroz integral y chía",
+    resistantStarch: false,
+    chefTip: "Una pizca minúscula de sal marina gruesa sobre la pasta de maní resalta el sabor increíblemente.",
+    image: "https://images.unsplash.com/photo-1590080874088-eec64895b423?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Tomar dos galletas de arroz integral. 2. Untar con la pasta de maní. 3. Espolvorear semillas de chía por encima."
+  },
+  {
+    id: 18,
+    title: "Caprese al plato con pinchos de queso magro",
+    category: "Merienda",
+    ingredients: ["Queso magro en cubos", "Tomates cherry", "Hojas de albahaca fresca", "Aceite de oliva"],
+    protein: "Queso magro",
+    fiber: "Tomate y Albahaca",
+    resistantStarch: false,
+    chefTip: "Ensarta todo en escarbadientes; la presentación divertida hace que comer algo sano sea un placer lúdico.",
+    image: "https://images.unsplash.com/photo-1592415499556-74fcb7f18667?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Lavar tomates y albahaca. 2. Armar los pinchos intercalando tomate, queso y albahaca. 3. Rociar con oliva."
+  },
+
+  // Cenas
+  {
+    id: 19,
+    title: "Pescado blanco al papillote con espárragos tiernos",
+    category: "Cena",
+    ingredients: ["Filet de merluza", "Espárragos", "Limón", "Hierbas frescas", "Aceite de oliva"],
+    protein: "Pescado",
+    fiber: "Espárragos",
+    resistantStarch: false,
+    chefTip: "Envuelve el pescado y los espárragos juntos en papel aluminio. Al hornearse, el pescado se cocina al vapor de sus propios jugos.",
+    image: "https://images.unsplash.com/photo-1560717845-968823efbee1?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Sobre papel aluminio, colocar el pescado y los espárragos. 2. Aliñar con limón, hierbas y aceite. 3. Cerrar el papel creando un paquete. 4. Hornear 20 min."
+  },
+  {
+    id: 20,
+    title: "Filet de merluza al limón con tibia de chauchas y huevo",
+    category: "Cena",
+    ingredients: ["Filet de merluza", "Chauchas", "Huevo duro", "Ajo", "Limón"],
+    protein: "Pescado y Huevo",
+    fiber: "Chauchas",
+    resistantStarch: false,
+    chefTip: "Saltea las chauchas ligeramente en aceite de oliva con ajo antes de servirlas para darles una textura firme pero sabrosa.",
+    image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Cocinar el filete a la plancha con limón. 2. Cocinar las chauchas al vapor. 3. Unir todo en el plato con ajo y huevo duro picado."
+  },
+  {
+    id: 21,
+    title: "Bolognesa saludable con base de zapallitos",
+    category: "Cena",
+    ingredients: ["Zapallitos cortados en tiras", "Carne picada magra", "Tomate triturado natural", "Zanahoria", "Cebolla"],
+    protein: "Carne picada",
+    fiber: "Zapallitos y Vegetales",
+    resistantStarch: false,
+    chefTip: "Usa los zapallitos en tiras finas como si fueran fideos; son una excelente base ligera para la salsa.",
+    image: "https://images.unsplash.com/photo-1621996316526-a60d0901e976?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Hacer el sofrito de carne, tomate, cebolla y zanahoria rallada. 2. Cortar los zapallitos en tiras y saltearlos un minuto para que no pierdan firmeza. 3. Servir la salsa encima."
+  },
+  {
+    id: 22,
+    title: "Pollo al horno con costra de semillas y ensalada",
+    category: "Cena",
+    ingredients: ["Pechuga de pollo", "Mix de semillas (lino, sésamo)", "Mostaza", "Lechuga", "Rúcula"],
+    protein: "Pollo",
+    fiber: "Semillas y Ensalada verde",
+    resistantStarch: false,
+    chefTip: "Unta el pollo con mostaza antes de empanizarlo con las semillas. Esto actúa como 'pegamento' y le da mucho sabor.",
+    image: "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Untar el pollo con moztaza. 2. Empanizar con el mix de semillas. 3. Hornear hasta que esté bien cocido y crocante."
+  },
+  {
+    id: 23,
+    title: "Tarta mágica de atún y acelga (Sin Masa)",
+    category: "Cena",
+    ingredients: ["Atún al natural", "Acelga fresca", "Cebolla", "Huevos", "Queso magro rallado"],
+    protein: "Atún, Huevos y Queso",
+    fiber: "Acelga y Cebolla",
+    resistantStarch: false,
+    chefTip: "Exprime muy bien la acelga cocida para que la tarta no suelte agua al hornearse.",
+    image: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Saltear la acelga picada con cebolla. 2. Mezclar con el atún, huevos batidos y queso rallado. 3. Hornear en molde aceitado por 25 min."
+  },
+  {
+    id: 24,
+    title: "Albóndigas de pollo con puré de calabaza rústico",
+    category: "Cena",
+    ingredients: ["Pechuga de pollo picada", "Calabaza", "Tomate natural", "Albahaca", "Ajo"],
+    protein: "Pollo",
+    fiber: "Calabaza y Vegetales",
+    resistantStarch: false,
+    chefTip: "Para el puré, hornea la calabaza en trozos; queda mucho más sabrosa que hervida.",
+    image: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Formar las albóndigas de pollo. 2. Cocinar en salsa de tomate. 3. Servir con puré de calabaza asada."
+  },
+
+  // Snacks
+  {
+    id: 25,
+    title: "Dúo proteico: Nueces mariposa y Huevo duro",
+    category: "Snacks",
+    ingredients: ["Nueces mariposa", "Sal marina", "Huevo duro"],
+    protein: "Huevo",
+    fiber: "Nueces",
+    resistantStarch: false,
+    chefTip: "Prepara varios huevos duros al inicio de la semana para tener siempre un snack proteico a mano.",
+    image: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Cocinar el huevo duro 10 min. 2. Acompañar con un puñado de nueces mariposa."
+  },
+  {
+    id: 26,
+    title: "Edamames salteados en ajo y oliva",
+    category: "Snacks",
+    ingredients: ["Edamames (vainas de soja)", "Ajo picado", "Aceite de oliva", "Sal gruesa"],
+    protein: "Edamames (soja)",
+    fiber: "Edamames",
+    resistantStarch: false,
+    chefTip: "Saltea a fuego fuerte para que las vainas queden doraditas y el ajo bien crocante.",
+    image: "https://images.unsplash.com/photo-1635359744211-1a3fd895f573?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Saltear el ajo picado en oliva. 2. Añadir las vainas de edamame. 3. Añadir sal gruesa al final."
+  },
+  {
+    id: 27,
+    title: "Chips de Kale crocantes con pimentón",
+    category: "Snacks",
+    ingredients: ["Hojas de Kale", "Aceite de oliva", "Pimentón ahumado", "Sal"],
+    protein: "Fibra y hierro",
+    fiber: "Kale",
+    resistantStarch: false,
+    chefTip: "Asegúrate de que las hojas de kale estén bien secas antes de hornearlas para que queden crocantes.",
+    image: "https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Lavar y secar el kale. 2. Masajear con oliva y pimentón. 3. Hornear a 150°C por 10 min."
+  },
+  {
+    id: 28,
+    title: "Rollitos de pavo y espárragos frescos",
+    category: "Snacks",
+    ingredients: ["Pechuga de pavo feteada", "Espárragos"],
+    protein: "Pavo",
+    fiber: "Espárragos",
+    resistantStarch: false,
+    chefTip: "Blanquea los espárragos solo un minuto para que mantengan su color verde vibrante.",
+    image: "https://images.unsplash.com/photo-1515471209610-dae1c92d8142?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Cocinar los espárragos al vapor 1 min. 2. Enrollar cada espárrago con una feta de pavo."
+  },
+  {
+    title: "Palta express relleno de atún",
+    category: "Snacks",
+    ingredients: ["Palta medio", "Atún al natural", "Cebolla morada", "Limón"],
+    protein: "Atún",
+    fiber: "Palta y Cebolla",
+    resistantStarch: false,
+    chefTip: "Usa el hueco de la palta como 'plato' natural para la mezcla de atún.",
+    image: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Mezclar atún con cebolla morada y limón. 2. Rellenar el medio palta."
+  },
+  {
+    id: 30,
+    title: "Tomates cherry con queso magro y albahaca",
+    category: "Snacks",
+    ingredients: ["Tomates cherry", "Queso magro en bolitas", "Albahaca fresca", "Aceite de oliva"],
+    protein: "Queso magro",
+    fiber: "Tomates cherry",
+    resistantStarch: false,
+    chefTip: "Si tienes albahaca seca, caliéntala un segundo con el aceite de oliva para activar su aroma.",
+    image: "https://images.unsplash.com/photo-1606103920295-9a091573f160?auto=format&fit=crop&w=800&q=80",
+    procedure: "1. Mezclar tomates cherry y queso. 2. Condimentar con albahaca y oliva."
+  }
+];

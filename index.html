@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recetario Mika Mensual</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: '#556B2F',
+            oliveLight: '#6B8E23',
+            oliveDark: '#3B4A21',
+            cream: '#FFFDD0',
+            creamDark: '#F5F5DC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-cream font-sans text-gray-800 min-h-screen">
+  <div id="root"></div>
+  
+  <script src="recipes_part1.js"></script>
+  <script src="recipes_part2.js"></script>
+  <script src="recipes_part3.js"></script>
+  <script src="recipes_part4.js"></script>
+  <script src="recipes_part5.js"></script>
+  <script src="recipes_part6.js"></script>
+  
+  <script type="text/babel">
+const { useState, useEffect, useMemo } = React;
+
+// Combine all parts into one array
+window.recipesData = [
+  ...window.recipesData_part1,
+  ...window.recipesData_part2,
+  ...window.recipesData_part3,
+  ...window.recipesData_part4,
+  ...window.recipesData_part5,
+  ...window.recipesData_part6
+];
+
+const HeartIcon = ({ filled = false, onClick }) => (
+  <svg onClick={onClick} className={`w-6 h-6 cursor-pointer transition-colors ${filled ? 'text-red-500 fill-current' : 'text-oliveLight hover:text-olive'}`} viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill={filled ? "currentColor" : "none"}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+  </svg>
+);
+
+const ClockIcon = () => (
+  <svg className="w-5 h-5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="12" cy="12" r="10"></circle>
+    <polyline points="12 6 12 12 16 14"></polyline>
+  </svg>
+);
+
+const CloseIcon = ({ className = "w-6 h-6" }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
+const RecipeModal = ({ recipe, onClose }) => {
+  if (!recipe) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-300">
+      <div className="bg-white w-full max-w-4xl rounded-[3rem] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col md:flex-row border border-white/20">
+        <div className="relative h-72 md:h-auto md:w-5/12 flex-shrink-0">
+          <img src={recipe.image} alt="" className="w-full h-full object-cover text-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <button onClick={onClose} className="absolute top-6 left-6 bg-olive text-white px-5 py-2.5 flex items-center rounded-full font-black shadow-lg backdrop-blur-xl transition-all hover:bg-oliveDark hover:scale-105 active:scale-95 z-10 border-2 border-white/30">
+            <CloseIcon className="w-5 h-5 mr-2" /> Cerrar
+          </button>
+          <div className="absolute bottom-8 left-8 right-8">
+            <span className="text-xs font-black text-cream uppercase tracking-[0.3em] mb-3 block drop-shadow-md">{recipe.category}</span>
+            <h2 className="text-3xl font-black text-white leading-tight drop-shadow-xl">{recipe.title}</h2>
+          </div>
+        </div>
+        <div className="p-8 md:p-12 overflow-y-auto custom-scrollbar flex-1 bg-white">
+          <div className="grid grid-cols-2 gap-6 mb-10">
+            <div className="bg-cream/40 p-5 rounded-3xl border border-olive/10 shadow-sm">
+              <span className="text-[0.65rem] font-black text-oliveLight uppercase tracking-widest block mb-2">Proteína</span>
+              <p className="text-base font-bold text-oliveDark leading-snug">{recipe.protein || "-"}</p>
+            </div>
+            <div className="bg-cream/40 p-5 rounded-3xl border border-olive/10 shadow-sm">
+              <span className="text-[0.65rem] font-black text-oliveLight uppercase tracking-widest block mb-2">Fibra</span>
+              <p className="text-base font-bold text-oliveDark leading-snug">{recipe.fiber || "-"}</p>
+            </div>
+          </div>
+          <div className="mb-10">
+            <h3 className="text-xl font-black text-gray-900 mb-5 flex items-center"><span className="w-10 h-10 rounded-xl bg-olive/10 text-olive flex items-center justify-center mr-4 text-xl">📋</span> Ingredientes</h3>
+            <ul className="grid grid-cols-1 gap-3 bg-gray-50/80 p-8 rounded-[2rem] border border-gray-100 shadow-inner">
+              {(recipe.ingredients || []).map((ing, idx) => (
+                <li key={idx} className="flex items-center text-gray-700 font-bold text-base"><span className="w-2.5 h-2.5 rounded-full bg-olive/40 mr-4 shadow-sm"></span>{ing}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="mb-10">
+            <h3 className="text-xl font-black text-gray-900 mb-5 flex items-center"><span className="w-10 h-10 rounded-xl bg-olive/10 text-olive flex items-center justify-center mr-4 text-xl">🍳</span> Preparación Paso a Paso</h3>
+            <div className="text-gray-700 font-bold text-base leading-relaxed bg-gray-50/80 p-8 rounded-[2rem] border border-gray-100 shadow-inner whitespace-pre-wrap">{recipe.procedure}</div>
+          </div>
+          {recipe.chefTip && (
+            <div className="bg-gradient-to-br from-olive/10 via-olive/5 to-white p-8 rounded-[2rem] text-oliveDark flex items-start border border-olive/20 shadow-sm">
+              <div className="mt-1 mr-5 text-olive text-3xl">👨‍🍳</div>
+              <div>
+                <span className="text-xs font-black uppercase tracking-[0.2em] block mb-2 text-olive">Secretos de Chef</span>
+                <p className="text-base font-black leading-relaxed">{recipe.chefTip}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const EatingWindowTimer = () => {
+  const [timeLeft, setTimeLeft] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      const s = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const open = 13*3600, close = 19*3600; // Nueva ventana: 13:00 a 19:00
+      if (s >= open && s < close) { setIsOpen(true); const d = close - s; setTimeLeft(`${Math.floor(d/3600)}h ${Math.floor((d%3600)/60)}m`); }
+      else { setIsOpen(false); let d = s < open ? open - s : (24*3600-s)+open; setTimeLeft(`${Math.floor(d/3600)}h ${Math.floor((d%3600)/60)}m`); }
+    };
+    update();
+    const i = setInterval(update, 60000);
+    return () => clearInterval(i);
+  }, []);
+  return (
+    <div className={`p-6 rounded-[2rem] shadow-xl flex items-center justify-between mb-10 transition-all duration-500 ${isOpen ? 'bg-olive text-white ring-4 ring-olive/20' : 'bg-red-50 text-red-900 border-2 border-red-100 shadow-red-900/5'}`}>
+      <div><h2 className="text-xl font-black flex items-center"><ClockIcon /> <span className="ml-3 uppercase tracking-wider">Ventana Alimentaria</span></h2><p className={`text-sm mt-1 font-bold ${isOpen ? 'text-cream' : 'text-red-700/80'}`}>{isOpen ? '¡Vía Libre! Proteína + Fibra + Almidón Resistente.' : 'DESCANSO DIGESTIVO. Hidratación sin azúcar.'}</p></div>
+      <div className="text-right"><span className="block text-4xl font-black tabular-nums tracking-tighter shadow-sm">{timeLeft}</span><span className="text-[0.65rem] font-black uppercase tracking-[0.2em] opacity-80">{isOpen ? 'Para Cerrar' : 'Para Abrir'}</span></div>
+    </div>
+  );
+};
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('Todos');
+  const [search, setSearch] = useState('');
+  const [recipe, setRecipe] = useState(null);
+  const categories = ['Todos', 'Desayuno', 'Almuerzo', 'Merienda', 'Cena', 'Snacks', 'Bebidas'];
+
+  const filtered = useMemo(() => window.recipesData.filter(r => {
+    if (activeTab !== 'Todos' && r.category !== activeTab) return false;
+    if (search && !r.title.toLowerCase().includes(search.toLowerCase()) && !r.ingredients.some(i => i.toLowerCase().includes(search.toLowerCase()))) return false;
+    return true;
+  }), [activeTab, search]);
+
+  return (
+    <div className="max-w-4xl mx-auto min-h-screen pb-12">
+      <div className="bg-white p-6 flex items-center justify-center space-x-6">
+        <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-olive shadow-lg"><img src="mami_banco.png" className="w-full h-full object-cover" alt="Mami" /></div>
+        <div><p className="text-oliveDark font-serif italic text-2xl">"Para mi Mika con amor, <span className="font-bold text-olive">mami</span>"</p></div>
+      </div>
+      <header className="bg-olive p-8 rounded-b-[40px] shadow-xl text-center text-white">
+        <h1 className="text-4xl font-black mb-2">Recetario Mensual</h1>
+        <p className="text-sm font-bold tracking-widest uppercase opacity-90">30 Recetas por Categoría para 6 Meses <span className="text-red-400">❤</span></p>
+      </header>
+      <main className="px-6 -mt-6 pt-12">
+        <EatingWindowTimer />
+        <div className="mb-6 bg-white p-2 rounded-full shadow-lg border-2 border-transparent focus-within:border-olive flex">
+          <input type="text" placeholder="Buscar ingrediente o plato..." className="w-full px-6 py-4 outline-none font-bold" value={search} onChange={e => setSearch(e.target.value)} />
+        </div>
+        <div className="flex overflow-x-auto pb-4 mb-8 space-x-3 hide-scrollbar">
+          {categories.map(c => <button key={c} onClick={() => setActiveTab(c)} className={`px-6 py-3 rounded-full font-black whitespace-nowrap ${activeTab === c ? 'bg-olive text-white shadow-lg' : 'bg-white text-olive border-2 border-transparent'}`}>{c}</button>)}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map(r => (
+            <div key={r.id} onClick={() => setRecipe(r)} className="bg-white rounded-[2rem] shadow-md border border-creamDark overflow-hidden cursor-pointer hover:shadow-xl transition-all group">
+              <div className="h-48 relative"><img src={r.image} alt="" className="w-full h-full object-cover text-transparent" /><div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div></div>
+              <div className="p-6"><span className="text-[0.65rem] font-black text-oliveLight uppercase tracking-widest block mb-2">{r.category}</span><h3 className="text-lg font-bold text-gray-900 leading-tight group-hover:text-olive">{r.title}</h3></div>
+            </div>
+          ))}
+        </div>
+      </main>
+      <RecipeModal recipe={recipe} onClose={() => setRecipe(null)} />
+      <footer className="mt-12 text-center text-xs font-black text-oliveLight/70 px-6 uppercase tracking-widest">
+        <p>REGLA: Proteína + Fibra. Papa, Batata y Choclo permitidos bajo técnica AR. Prohibido: Azúcar, Harinas Blancas, Café, Té Negro.</p>
+        <p className="mt-4">"Te amo hija"</p>
+      </footer>
+      <style>{`.hide-scrollbar::-webkit-scrollbar { display: none; } .custom-scrollbar::-webkit-scrollbar { width: 6px; } .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }`}</style>
+    </div>
+  );
+};
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+  </script>
+</body>
+</html>
